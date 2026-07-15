@@ -108,11 +108,13 @@ function renderCol2(items) {
 function renderImages(images) {
   const col = document.getElementById('col-images');
   col.querySelector('.col-loader')?.remove();
-  images.forEach(img => {
+  images.forEach((img, idx) => {
     try {
     const el = document.createElement('div');
     el.className = 'entry';
     let html = '';
+    // 首图是 LCP 候选，提升网络优先级（保留 loading="lazy" 不动，只调优先级）
+    const prio = idx === 0 ? ' fetchpriority="high"' : '';
 
     const lang = window.CURRENT_LANG || 'zh';
     const captionHtml = img['captionHtml_' + lang] || img.captionHtml;
@@ -141,7 +143,7 @@ function renderImages(images) {
         : `<video src="${escapeHtml(img.url)}" autoplay loop muted playsinline class="entry-img" style="display:block;width:100%;height:auto;"></video>`;
     } else {
       html = `<div class="img-wrap">` +
-        `<img src="${escapeHtml(img.url)}" class="entry-img" loading="lazy" decoding="async" alt="">` +
+        `<img src="${escapeHtml(img.url)}" class="entry-img" loading="lazy" decoding="async"${prio} alt="">` +
         `<div class="shader-overlay"></div></div>`;
     }
 
@@ -476,6 +478,8 @@ function initVoice(player) {
 
   document.addEventListener('wheel', function(e) {
     if (!desktop()) return;
+    // lightbox 打开时不接管滚轮，避免背景列被悄悄滚走
+    if (document.querySelector('.lightbox.active')) return;
     e.preventDefault();
     let dy = e.deltaY;
     if (e.deltaMode === 1) dy *= 24;
@@ -511,7 +515,7 @@ window.rerenderSiteData = function() {
 document.addEventListener('DOMContentLoaded', () => {
   fetch('content/data.json')
     .then(r => r.json())
-    .then(({ thoughts, images, writing }) => {
+    .then(({ thoughts = [], images = [], writing = [] } = {}) => {
       const col2Media = images.filter(i => i.type === 'voice' || i.type === 'video' || i.type === 'video_note');
       const col3Media = images
         .filter(i => !i.type || i.type === 'image' || i.type === 'gallery' || i.type === 'gif')

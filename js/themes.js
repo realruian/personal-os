@@ -35,6 +35,8 @@
   // ── 键盘快捷键 ─────────────────────────
   document.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    // 带修饰键的组合（⌘R 刷新 / ⌘D 收藏 / ctrl+N 等）是浏览器快捷键，不是主题切换意图
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key.toLowerCase();
 
     if (k === 'd') {

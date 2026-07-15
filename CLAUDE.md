@@ -19,6 +19,9 @@ node -c js/app.js
 
 # JSON 校验（改了 content/data.json 或用 admin 发布后必跑）
 python3 -c "import json; json.load(open('content/data.json'))"
+
+# 回归测试（零依赖，node 内置 test runner；改任何 js/html/json 后跑）
+node --test tests/site.test.mjs
 ```
 
 ## YOU MUST：改完代码必跑验证

@@ -561,3 +561,7 @@ a:hover { color: #e0e0e0; text-decoration-color: #606060; }
   body { transition: none; }
   #leaves-overlay, #moon-overlay, #rain-overlay { transition: none; }
 }
+
+/* shader CDN（esm.sh）加载失败兜底：js/shaders.js 会给 <html> 挂 shader-failed，
+   此时点阵占位让位直接显示原图。正常路径该规则永不匹配，零视觉影响 */
+html.shader-failed .img-wrap:not([data-shader-init="1"])::after { content: none; }

@@ -6,6 +6,8 @@
   <title>田睿安 · 个人站</title>
   <meta name="description" content="田睿安 — 美团 AI 产品工程专家">
   <link rel="canonical" href="https://tianruian.com/">
+  <!-- 空 favicon：站点无图标文件，data:, 阻止浏览器每次访问都 404 请求 /favicon.ico -->
+  <link rel="icon" href="data:,">
 
   <!-- Open Graph -->
   <meta property="og:title" content="田睿安">
@@ -13,9 +15,32 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tianruian.com/">
   <meta property="og:image" content="https://tianruian.com/assets/og.jpg">
+  <meta property="og:site_name" content="田睿安">
+  <meta property="og:locale" content="zh_CN">
   <!-- Twitter 大图卡片 -->
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="田睿安">
+  <meta name="twitter:description" content="美团 AI 产品工程专家">
   <meta name="twitter:image" content="https://tianruian.com/assets/og.jpg">
+
+  <!-- 结构化数据：Person（信息全部来自站内已有内容，无新增事实） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "田睿安",
+    "alternateName": "Ruian Tian",
+    "url": "https://tianruian.com/",
+    "jobTitle": "AI 产品工程专家",
+    "worksFor": { "@type": "Organization", "name": "美团" },
+    "email": "mailto:realruian@gmail.com",
+    "sameAs": [
+      "https://github.com/realruian",
+      "https://x.com/realruian",
+      "https://www.xiaohongshu.com/user/profile/6388506d000000001f017d47"
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +52,9 @@
   <link rel="modulepreload" href="https://esm.sh/react@18.3.1" crossorigin>
   <link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/client" crossorigin>
   <link rel="modulepreload" href="https://esm.sh/@paper-design/shaders-react@0.0.72?deps=react@18.3.1,react-dom@18.3.1" crossorigin>
+
+  <!-- 内容数据预加载：app.js 要等 DOMContentLoaded 才 fetch，这里让浏览器解析 HTML 时就并行去拿 -->
+  <link rel="preload" href="content/data.json" as="fetch" crossorigin="anonymous">
 </head>
 <body class="light leaves">
   <div class="page">

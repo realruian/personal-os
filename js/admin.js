@@ -274,11 +274,21 @@ async function translateToEn(textZh) {
 
 async function uploadNewImages(ts) {
   const uploaded = [];
+  // 编辑已有条目时 ts 复用原条目的，repo 里可能已存在 {ts}-0.{ext} 等文件：
+  // 对已存在的路径 PUT 不带 sha 会被 GitHub API 422 拒掉，整个发布失败。
+  // 这里向后探测第一个空闲索引，绝不覆盖已有文件（URL 永不复用，也保证图片可长缓存）
+  let nextIdx = 0;
   for (let i = 0; i < selectedFiles.length; i++) {
     showStatus(`压缩图片 ${i + 1}/${selectedFiles.length}...`);
     const file = selectedFiles[i].file;
     const { blob, ext, w, h } = await compressImage(file);
-    const path = `assets/thoughts/${ts}-${i}.${ext}`;
+    let path;
+    while (true) {
+      path = `assets/thoughts/${ts}-${nextIdx}.${ext}`;
+      if (!(await ghGet(path))) break;
+      nextIdx++;
+    }
+    nextIdx++;
     showStatus(`上传图片 ${i + 1}/${selectedFiles.length}（${Math.round(blob.size / 1024)}KB）...`);
     const b64 = await fileToBase64(blob);
     await ghPut(path, b64, null, `post: upload ${path}`);
@@ -611,7 +621,7 @@ async function loadEntries() {
       });
     });
   } catch (e) {
-    entriesList.innerHTML = `<p class="admin-hint" style="color:#d04040">加载失败：${e.message}</p>`;
+    entriesList.innerHTML = `<p class="admin-hint" style="color:#d04040">加载失败：${escapeHtml(e.message)}</p>`;
   }
 }
 
