@@ -10,7 +10,7 @@ window.I18N = {
     writing_title: 'Writing',
     social_title: 'Social',
     artifacts: [
-      { label: 'Lollipop', href: 'https://lollipop.top/' }
+      { label: 'Lollipop', href: 'https://www.lollipop.plus/' }
     ],
     howto:
       '<div class="entry-text">' +
@@ -48,7 +48,7 @@ window.I18N = {
     writing_title: 'Writing',
     social_title: 'Social',
     artifacts: [
-      { label: 'Lollipop', href: 'https://lollipop.top/' }
+      { label: 'Lollipop', href: 'https://www.lollipop.plus/' }
     ],
     howto:
       '<div class="entry-text">' +
