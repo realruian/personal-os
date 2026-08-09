@@ -1,34 +1,57 @@
-# 田睿安 · 个人站
+# Tian Ruian · Personal Website
 
-tianruian.com
+[English](README.md) | [简体中文](README.zh-CN.md)
 
----
+[tianruian.com](https://tianruian.com)
 
-这里是我在互联网上的一个小角落。
+This is my small corner of the internet.
 
-我在美团做 AI 产品工程，偶尔把想到的东西写在这里 —— 关于产品、关于 AI、关于日常看到的一些有意思的事。不打算写得太正式，更像是一份发给未来自己和几个朋友看的笔记。
+I work on AI products and engineering at Meituan. I use this site to collect notes about products, AI, and the interesting things I encounter in everyday life. It is intentionally informal: closer to a notebook for my future self and a few friends than a publication.
 
----
+## What is on the site
 
-## 这个网站上有什么
+- **Identity** — a short introduction and ways to reach me.
+- **Thoughts** — fragments of what I read, think about, and make each day.
+- **Images** — visual records that felt worth keeping.
 
-- **一栏身份**：简单介绍我是谁，以及怎么联系我
-- **一栏想法**：我每天读到、想到、做到的一些片段
-- **一栏图片**：一些我觉得值得留下来的视觉记录
+The site also has a few ambient modes:
 
-以及一点点氛围 —— 按 `D` 切白天，按 `N` 回到夜晚。
-`S` 有飘叶和森林声，`M` 有月色，`R` 有雨。
-想看点好玩的就按 `C`。
+- Press <kbd>D</kbd> for daylight and <kbd>N</kbd> for night.
+- Press <kbd>S</kbd> for leaves and forest sound, <kbd>M</kbd> for moonlight, or <kbd>R</kbd> for rain.
+- Press <kbd>C</kbd> for a small surprise.
 
-右上角可以切中英文。移动端请点左上角 logo 的四个字母。
+Use the language switcher in the top-right corner to change between Chinese and English. On mobile, tap the four-letter logo in the top-left corner.
 
----
+## Technology
 
-## 如果你想联系我
+The site uses plain HTML, CSS, and JavaScript with no build step. Content lives in `content/data.json`, and Vercel serves the repository as a static site.
 
-邮箱：realruian@gmail.com
-X：[@realruian](https://x.com/realruian)
-小红书：[田睿安](https://www.xiaohongshu.com/user/profile/6388506d000000001f017d47)
-GitHub：[realruian](https://github.com/realruian)
+```bash
+# Preview locally
+python3 -m http.server 5173
 
-随时欢迎。
+# Run the zero-dependency regression tests
+node --test tests/site.test.mjs
+```
+
+Then open `http://localhost:5173`.
+
+## Repository layout
+
+```text
+index.html          Main three-column website
+admin.html          Local publishing interface
+content/data.json   Thoughts, images, and writing entries
+js/                 Rendering, themes, i18n, and publishing logic
+assets/             Images, video, and ambient audio
+tests/              Node.js regression tests
+```
+
+## Contact
+
+- Email: realruian@gmail.com
+- X: [@realruian](https://x.com/realruian)
+- Xiaohongshu: [田睿安](https://www.xiaohongshu.com/user/profile/6388506d000000001f017d47)
+- GitHub: [realruian](https://github.com/realruian)
+
+You are always welcome to say hello.
