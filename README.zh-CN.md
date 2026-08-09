@@ -55,3 +55,7 @@ tests/              Node.js 回归测试
 - GitHub：[realruian](https://github.com/realruian)
 
 随时欢迎联系。
+
+## 许可证
+
+[MIT](LICENSE) © 2026 realruian。

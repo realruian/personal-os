@@ -55,3 +55,7 @@ tests/              Node.js regression tests
 - GitHub: [realruian](https://github.com/realruian)
 
 You are always welcome to say hello.
+
+## License
+
+[MIT](LICENSE) © 2026 realruian.
